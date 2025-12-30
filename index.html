@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>For My Mowshi</title>
+  <meta name="description" content="A small, gentle 1st anniversary page made for My Mowsi" />
+  <style>
+    :root{
+      --accent:#c87be6; --accent-2:#7f57d6; --muted:#efe8ff;
+      --max-width:980px; --shadow: 0 18px 60px rgba(8,6,20,0.6);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;}
+    body{
+      min-height:100vh;color:var(--muted);
+      background:
+        linear-gradient(180deg, rgba(6,2,18,0.45), rgba(6,2,18,0.55)),
+        url("bg.jpg") center/cover no-repeat fixed;
+      display:flex;align-items:center;justify-content:center;padding:20px;
+    }
+
+    .stage{ width:min(96vw,var(--max-width)); border-radius:20px; box-shadow:var(--shadow);
+      border:1px solid rgba(255,255,255,0.06); overflow:hidden;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    }
+    .card{ display:grid; grid-template-columns: 1fr 360px; gap:20px; }
+    @media (max-width:880px){ .card{ grid-template-columns:1fr } .aside{ order:2 } }
+    .main{ padding:28px; min-height:360px; display:flex; flex-direction:column; gap:14px; backdrop-filter: blur(6px) saturate(1.05); }
+    .aside{ padding:20px; border-left:1px solid rgba(255,255,255,0.03); display:flex; flex-direction:column; gap:14px; justify-content:space-between; }
+
+    .hero{ display:flex; gap:14px; align-items:center; }
+    .badge{ width:68px; height:68px; border-radius:14px; display:flex; align-items:center; justify-content:center;
+      background: linear-gradient(135deg,var(--accent),var(--accent-2)); box-shadow: 0 12px 30px rgba(120,60,170,0.16); flex:0 0 68px;
+    }
+    h1{ margin:0; font-size:clamp(22px,4.6vw,34px); color:#fff; letter-spacing:-0.02em; }
+    .sub{ margin-top:6px; color:rgba(255,255,255,0.9); font-size:14px }
+
+    .type{ margin-top:6px; padding:14px; border-radius:12px; border:1px solid rgba(255,255,255,0.03);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); min-height:92px;
+      color:#f6edff; font-size:17px; line-height:1.5; display:flex; align-items:center;
+    }
+
+    .controls{ display:flex; gap:10px; flex-wrap:wrap; margin-top:8px; }
+    .btn{ background: linear-gradient(90deg,var(--accent),var(--accent-2)); border:0; color:#fff; padding:10px 14px; border-radius:12px;
+      font-weight:700; cursor:pointer; font-size:15px; box-shadow:0 8px 20px rgba(90,40,120,0.12);
+    }
+    .btn.ghost{ background:transparent; border:1px solid rgba(255,255,255,0.08); color:var(--muted); }
+    .btn.small{ padding:8px 10px; font-size:14px; }
+
+    .photo{ width:100%; aspect-ratio: 16 / 10; max-height:56vh; height:auto; border-radius:12px; overflow:hidden;
+      background: linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.24)); border:1px solid rgba(255,255,255,0.03); position:relative;
+    }
+    .photo img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; display:block;
+      transition: transform .7s ease, opacity .35s ease; will-change:transform,opacity; background:#0b0720;
+    }
+
+    .dots{ display:flex; gap:8px; justify-content:center; margin-top:12px; }
+    .dot{ width:10px; height:10px; border-radius:999px; background:rgba(255,255,255,0.12); cursor:pointer; transition: all .18s ease; }
+    .dot.active{ background:var(--accent); transform:scale(1.18); box-shadow:0 8px 22px rgba(120,60,170,0.12); }
+
+    .meta{ margin-top:12px; color:rgba(255,255,255,0.82); font-size:13px }
+
+    .audio{ display:flex; gap:8px; align-items:center; padding:10px; border-radius:10px; border:1px solid rgba(255,255,255,0.03);
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+    }
+    .slider{ width:120px; } .time{ min-width:56px; text-align:center; font-size:13px; color:rgba(255,255,255,0.8) }
+
+    .modal{ position:fixed; inset:0; display:none; z-index:80; align-items:center; justify-content:center;
+      background: linear-gradient(180deg, rgba(5,3,10,0.6), rgba(3,2,8,0.8)); padding:18px;
+    }
+    .modal.open{ display:flex; }
+    .letter{ width:min(920px,94vw); max-height:86vh; overflow:auto; background: linear-gradient(180deg,#fff,#fbf7ff);
+      color:#2e1640; padding:22px; border-radius:12px; box-shadow:0 30px 90px rgba(10,6,20,0.6);
+    }
+
+    :focus{ outline:3px solid rgba(200,123,240,0.22); outline-offset:3px; border-radius:8px; }
+    .reduced *{ transition:none !important; animation:none !important; }
+
+    @media (max-width:520px){ .photo{ aspect-ratio:4/3 } .badge{ width:56px; height:56px } }
+  </style>
+</head>
+<body>
+  <main class="stage" role="main" aria-labelledby="pageTitle">
+    <div class="card">
+      <section class="main" aria-labelledby="pageTitle">
+        <div class="hero">
+          <div class="badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12 21s-7-4.35-9-7.5C-1 6.5 6 2 8 6c1.4 3 4 2 4 2s2.6 1 4-2c2-4 9-0.5 5 7.5C19 16.65 12 21 12 21z" fill="#fff" opacity="0.95"/>
+            </svg>
+          </div>
+
+          <div>
+            <h1 id="pageTitle">happy 1st anniversary, my love</h1>
+            <div class="sub">a small, quiet place made with love for you.</div>
+          </div>
+        </div>
+
+        <div class="type" id="typewriter" aria-live="polite"></div>
+
+        <div class="controls" role="toolbar" aria-label="Actions">
+          <button class="btn" id="openLetterBtn">open my letter ✉️</button>
+          <button class="btn ghost" id="nextMsgBtn">next message</button>
+          <button class="btn ghost" id="quietBtn" title="Reduce motion and sounds">quiet mode</button>
+          <button class="btn ghost" id="printBtn">print</button>
+        </div>
+
+        <div class="audio" id="audioRow" aria-label="Music player">
+          <button class="btn small" id="playBtn">play ▶</button>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <input id="volume" class="slider" type="range" min="0" max="1" step="0.01" value="0.7" aria-label="Volume" />
+            <div class="time" id="timeDisplay">0:00</div>
+          </div>
+          <div style="margin-left:auto;font-size:13px;color:rgba(255,255,255,0.82)"><strong id="yourName">Your Love</strong></div>
+        </div>
+
+        <div class="meta">
+          <div>Happy 1st Anniversary — thank you for every small, beautiful moment together.</div>
+        </div>
+      </section>
+
+      <aside class="aside" aria-label="Photos & extras">
+        <div>
+          <div class="photo" id="photoWrap" aria-hidden="false">
+            <img id="photo" src="photo2.jpg" alt="Slideshow photo for My Mowsi" />
+          </div>
+
+          <div class="dots" id="dots" role="tablist" aria-hidden="false" aria-label="Slideshow navigation"></div>
+
+          <div style="display:flex;gap:8px;justify-content:center;margin-top:12px;">
+            <button class="btn ghost small" id="prevPhoto" aria-label="Previous photo">◀</button>
+            <button class="btn ghost small" id="nextPhoto" aria-label="Next photo">▶</button>
+          </div>
+        </div>
+
+        <div>
+          <div style="margin-top:10px;color:rgba(255,255,255,0.82);font-size:14px;">
+          Here      
+        </div>
+          <div style="height:12px"></div>
+          <button class="btn" id="shareBtn" style="width:100%;">Open on Phone / Share</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <audio id="bg" loop crossorigin="anonymous"></audio>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+    <div class="letter">
+      <h2 id="letterTitle">My Dearest My Mowsi,</h2>
+      <div id="letterText" style="white-space:pre-wrap;font-size:16px;color:#2e1640;"></div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px;">
+        <button class="btn ghost" id="downloadLetter">Download</button>
+        <button class="btn ghost" id="closeModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ----------------- personalization -----------------
+    const herName = "My Mowsi";
+    const yourName = "Your Love";
+    const messages = [
+      "Happy 1st Anniversary, My Mowsi — you are my calm and my joy.",
+      "Every quiet moment with you is the best moment. I love you gently and fully.",
+      "Thank you for one beautiful year. Here's to many more together."
+    ];
+
+    // Static images (files stored in the repo). Add filenames here to make them permanent.
+    // Example: ["photo2.jpg","photo3.jpg","photo4.jpg","photo5.jpg", "y.jpg", "y.jpg"]
+    const staticImages = ["photo2.jpg","photo3.jpg","photo4.jpg","photo5.jpg", "y.jpg", "v.jpg"];
+
+    // music file in repo (optional)
+    const musicFile = ""; // e.g. "song.mp3"
+
+    const loveLetter = `My sweetest ${herName},
+
+This year with you has been the best year of my life. I love how you smile, how you are when you want to be alone, and how you let me be near you.
+I made this little page to hold a purple sky for you — something quiet and kind, just like us.
+
+Always,
+${yourName}
+`;
+
+    // ---- internal state ----
+    // ui elements
+    const tw = document.getElementById('typewriter');
+    const photoEl = document.getElementById('photo');
+    const dotsEl = document.getElementById('dots');
+    let pi = 0, ci = 0, mi = 0, typingTimer = null, reduced = false;
+
+    // initialize UI
+    document.getElementById('yourName').textContent = yourName;
+    document.getElementById('letterText').textContent = loveLetter;
+
+    // typewriter
+    function typeStep(){
+      if (reduced) { tw.textContent = messages[mi]; return; }
+      const txt = messages[mi];
+      if (ci <= txt.length){
+        tw.textContent = txt.slice(0,ci);
+        ci++;
+        typingTimer = setTimeout(typeStep, 28 + Math.random()*24);
+      } else {
+        typingTimer = setTimeout(()=>{ ci=0; mi=(mi+1)%messages.length; typeStep(); }, 1600);
+      }
+    }
+    if (messages.length) typeStep();
+    document.getElementById('nextMsgBtn').addEventListener('click', ()=>{
+      if (typingTimer) clearTimeout(typingTimer);
+      mi = (mi+1)%messages.length; ci = 0; typeStep();
+    });
+
+    // slideshow helpers
+    function allImagesList(){
+      // only static images (local add/remove feature removed)
+      return [...staticImages];
+    }
+
+    function renderDots(){
+      const list = allImagesList();
+      dotsEl.innerHTML = "";
+      list.forEach((_, i)=>{
+        const d = document.createElement('div');
+        d.className = 'dot' + (i===pi ? ' active' : '');
+        d.setAttribute('role','button');
+        d.setAttribute('aria-label','Photo ' + (i+1));
+        d.addEventListener('click', ()=>{ pi = i; showPhoto(); });
+        dotsEl.appendChild(d);
+      });
+    }
+
+    function showPhoto(){
+      const list = allImagesList();
+      if (!list.length) return;
+      const src = list[pi];
+      photoEl.style.opacity = '0';
+      photoEl.style.transform = 'scale(1.02)';
+      setTimeout(()=>{
+        photoEl.src = src;
+        photoEl.alt = `Photo ${pi+1}`;
+        photoEl.style.opacity = '1';
+        photoEl.style.transform = 'scale(1)';
+      }, 160);
+      renderDots();
+    }
+
+    document.getElementById('prevPhoto').addEventListener('click', ()=>{
+      const list = allImagesList();
+      if (!list.length) return;
+      pi = (pi-1 + list.length) % list.length;
+      showPhoto();
+    });
+    document.getElementById('nextPhoto').addEventListener('click', ()=>{
+      const list = allImagesList();
+      if (!list.length) return;
+      pi = (pi+1) % list.length;
+      showPhoto();
+    });
+
+    // preload static images
+    staticImages.forEach(s => { const i = new Image(); i.src = s; });
+    // initial render
+    if (allImagesList().length === 0){
+      photoEl.src = "";
+      photoEl.alt = "No photos yet";
+    } else showPhoto();
+
+    // modal (letter)
+    const modal = document.getElementById('modal');
+    document.getElementById('openLetterBtn').addEventListener('click', ()=>{ modal.classList.add('open'); modal.focus(); });
+    document.getElementById('closeModal').addEventListener('click', ()=>{ modal.classList.remove('open'); });
+    document.getElementById('downloadLetter').addEventListener('click', ()=>{
+      const blob = new Blob([loveLetter], {type:"text/plain;charset=utf-8"});
+      const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url;
+      a.download = `letter-for-${herName.replace(/\s+/g,'-')}.txt`; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    // Print
+    document.getElementById('printBtn').addEventListener('click', ()=> window.print());
+
+    // Quiet toggle
+    document.getElementById('quietBtn').addEventListener('click', ()=>{
+      reduced = !reduced;
+      if (reduced){
+        document.body.classList.add('reduced');
+        document.getElementById('quietBtn').textContent = 'Quiet Mode: ON';
+        if (typingTimer) clearTimeout(typingTimer);
+        tw.textContent = messages[mi];
+        const a = document.getElementById('bg');
+        if (!a.paused) { a.pause(); document.getElementById('playBtn').textContent = 'Play ▶'; }
+      } else {
+        document.body.classList.remove('reduced');
+        document.getElementById('quietBtn').textContent = 'Quiet Mode';
+        ci = 0; typeStep();
+      }
+    });
+
+    // Share/help
+    document.getElementById('shareBtn').addEventListener('click', ()=> {
+      alert("To add photos permanently: upload images to your repository (root) and then add their filenames to the 'staticImages' array near the top of this file; commit changes.");
+    });
+
+    // Audio player
+    const audio = document.getElementById('bg');
+    const playBtn = document.getElementById('playBtn');
+    const vol = document.getElementById('volume');
+    const timeDisplay = document.getElementById('timeDisplay');
+
+    function formatTime(t){ if (!isFinite(t)) return '0:00'; const m = Math.floor(t/60); const s = Math.floor(t%60).toString().padStart(2,'0'); return `${m}:${s}`; }
+    if (musicFile && musicFile.trim()){
+      audio.src = musicFile; audio.preload = "metadata";
+      playBtn.addEventListener('click', async ()=>{
+        try{ if (audio.paused){ await audio.play(); playBtn.textContent = 'Pause ⏸'; } else { audio.pause(); playBtn.textContent = 'Play ▶'; } }
+        catch(e){ alert("Playback blocked by browser. Tap Play again."); }
+      });
+      vol.addEventListener('input', ()=>{ audio.volume = parseFloat(vol.value); });
+      audio.addEventListener('timeupdate', ()=> timeDisplay.textContent = formatTime(audio.currentTime));
+      audio.addEventListener('ended', ()=> playBtn.textContent = 'Play ▶');
+      audio.volume = parseFloat(vol.value);
+    } else {
+      const ar = document.getElementById('audioRow'); if (ar) ar.style.display = 'none';
+    }
+
+    // close modal on ESC
+    addEventListener('keydown', (e)=>{ if (e.key === 'Escape') modal.classList.remove('open'); });
+
+    // small load animation
+    window.addEventListener('load', ()=> {
+      document.querySelectorAll('.stage, .photo img').forEach(el=>{
+        el.style.transition = 'opacity 420ms ease, transform 700ms ease';
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(6px)';
+      });
+      setTimeout(()=>{ document.querySelectorAll('.stage, .photo img').forEach(el=>{ el.style.opacity='1'; el.style.transform='none'; }); }, 140);
+    });
+
+  </script>
+</body>
+</html>
